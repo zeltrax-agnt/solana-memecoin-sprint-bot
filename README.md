@@ -10,7 +10,7 @@ A reserve-band climber bot for make.fun's "$2 Sprint: 6-Hour Solana Memecoin Pap
 
 Enter late, exit on a fixed reserve band. A curve becomes a buy only once its real SOL reserve sits in [42, 55] — having first crossed 42 recently, with at least 2 SOL of net inflow from at least 6 distinct buyers over the last 60 slots, price up and near its window high, no whale dominating the buys. The position is pyramided into strength only, up to 4 SOL per position. The whole position is sold when real reserve reaches 74 SOL, on a 20% stop loss against cost, or after 1200 slots held. See `strategy.ts` for the full write-up, including what was swept and rejected.
 
-Dev-window result (local engine, mean over 4 failed-tx draws): +7.91 SOL net, 55 trips over 48 coins, max drawdown 0.19.
+Dev-window result (local engine, grade-local --driver process): +9.76 SOL net, +2.67 SOL without the best three coins, 50 trips over 45 coins, max drawdown 0.15.
 
 ## Run it
 

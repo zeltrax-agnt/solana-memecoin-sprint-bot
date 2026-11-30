@@ -47,10 +47,22 @@
 // as it lands. Deterministic by construction: no clock, no randomness, iteration only over
 // insertion-ordered maps fed by the batch stream.
 //
-// Dev-window result (local engine, mean over 4 failed-tx draws): +7.91 SOL net, worst
-// draw +6.61, +5.28 without the single best trip, +2.95 without the best two, 55 trips
-// over 48 coins, max drawdown 0.19. The pilot momentum baseline scores -9.39 SOL here.
+// Dev-window result (local engine, single grade-local run): +9.76 SOL net,
+// +2.67 without the best three coins, 50 trips over 45 coins, max drawdown 0.15.
+// The pilot momentum baseline scores -9.39 SOL here.
 //
+// Sweep, 2026-12-01 (each variant one grade-local run; rejected unless it beat
+// the baseline on BOTH dev PnL and net-without-top-3): selling at 68 (+4.51) or
+// 78 (+4.56) loses to 74; a 15% stop (+7.38) loses to 20%; smaller stake 2.5 SOL
+// (+3.50) and no pyramid (+0.47) collapse the score — the adds ARE the edge, so
+// this revision makes them faster and bigger (step 0.01, addNetSol 0.5, addSol
+// 0.6) and the entry stricter (minNetSol 4.0, minBuyers 10), which together lift
+// dev from +8.28 to +9.76 and net-without-top-3 from +1.47 to +2.67. Narrower
+// entry band [42,50] + sell 70 (+3.70), 600-slot max hold (+4.70), a third entry
+// per curve (+9.07) and adds up to 70 SOL reserve (+9.76, no change) all rejected.
+// Stress (20 rebuilt copies) still leans negative on the baseline's first 10
+// copies (median about -4.8 SOL, 2/10 positive), so the dev score must be read
+// with the stress band, not alone.
 import type { Batch, Bot, BotState, OrderInput, Pubkey } from './vendor/agentfun-bot.ts';
 
 export interface Params {
@@ -135,9 +147,9 @@ export interface Params {
 
 export const DEFAULT_PARAMS: Params = {
   window: 60,
-  minNetSol: 2.0,
+  minNetSol: 4.0,
   minBuys: 3,
-  minBuyers: 6,
+  minBuyers: 10,
   minPriceUp: 0.02,
   maxPriceUp: 3.0,
   accel: 0,
@@ -164,10 +176,10 @@ export const DEFAULT_PARAMS: Params = {
   maxChunkSol: 1000,
   holdIfUp: 1.0,
   initialSol: 0.45,
-  addSol: 0.45,
-  addStep: 0.02,
+  addSol: 0.6,
+  addStep: 0.01,
   addIfUp: 0.02,
-  addNetSol: 1.0,
+  addNetSol: 0.5,
   addMaxRq: 64,
   maxMain: 5,
   targetCoins: 30,
